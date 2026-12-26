@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Una noche especial — Para Oswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="scene">
+    <canvas id="game"></canvas>
+    <div class="vignette"></div>
+
+    <!-- Pantalla inicial para desbloquear el audio en cualquier navegador -->
+    <section id="startOverlay" class="start-overlay">
+      <div class="start-box">
+        <p class="dialog-tag">✧ UNA NOCHE ESPECIAL ✧</p>
+        <h1>Para Oswa</h1>
+        <p class="start-sub">Activa el sonido para una mejor experiencia</p>
+        <button id="startBtn" type="button">▶ Comenzar con sonido</button>
+      </div>
+    </section>
+
+    <!-- Cuadro de diálogo superior estilo videojuego retro -->
+    <section id="decision" class="dialog-wrap hidden">
+      <div class="dialog-box">
+        <p class="dialog-tag">✧ UN MENSAJE ESPECIAL ✧</p>
+        <h2>¿Deseas abrir el pergamino?</h2>
+        <div class="buttons">
+          <button id="yesBtn" type="button">Sí, abrir</button>
+          <button id="noBtn" type="button" class="btn-secondary">No</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pergamino desplegado en pixel art -->
+    <section id="letter" class="letter-overlay hidden">
+      <div class="scroll-container">
+        <div class="scroll-roll"></div>
+        <article class="scroll-paper">
+          <span class="ornament">✧ ❦ ✧</span>
+          <p class="letter-sub">UN DESEO PARA EL NUEVO AÑO</p>
+          <h2>Para Oswa</h2>
+          <div id="letterText"></div>
+          <span class="ornament">✧ ❦ ✧</span>
+        </article>
+        <div class="scroll-roll"></div>
+        <button id="replayFromLetter" class="replay-btn" type="button">↻ Volver a ver</button>
+      </div>
+    </section>
+
+    <!-- Controles discretos en esquina inferior derecha -->
+    <div class="hud-controls hidden" id="hudControls">
+      <button id="audioBtn" type="button">🔊 Sonido: ON</button>
+      <button id="skipBtn" type="button">Saltar intro ▸</button>
+    </div>
+
+    <!-- Pool de audio precargado (compatible con Firefox en local) -->
+    <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+    <audio id="fwSound1" src="pirotecnia.mp3" preload="auto"></audio>
+    <audio id="fwSound2" src="pirotecnia.mp3" preload="auto"></audio>
+    <audio id="fwSound3" src="pirotecnia.mp3" preload="auto"></audio>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
